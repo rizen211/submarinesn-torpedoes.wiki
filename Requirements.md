@@ -1,5 +1,3 @@
-# Requirements
-
 This page lists the requirements for running Submarines'n Torpedoes.
 
 ##
