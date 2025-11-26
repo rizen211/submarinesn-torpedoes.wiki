@@ -1,4 +1,4 @@
-This page provides a comprehensive guide to all submarine controls and keybinds in Submarines'n Torpedoes.
+This page provides all submarine controls and keybinds in Submarines'n Torpedoes.
 
 ## Control Modes
 
