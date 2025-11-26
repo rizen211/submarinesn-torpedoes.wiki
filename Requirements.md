@@ -31,10 +31,9 @@ This page lists the requirements for running Submarines'n Torpedoes.
 
 ## Compatibility
 
-This mod is compatible with both client and server environments. It can be installed on:
-- Singleplayer worlds
-- Multiplayer servers
-- Client-side only (for joining servers that have the mod installed)
+This mod is required with both client and server environments:
+- Server-side handles game logic, physics, and entity management
+- Client-side handles rendering, HUD, input, and visual effects
 
 ## Troubleshooting
 
