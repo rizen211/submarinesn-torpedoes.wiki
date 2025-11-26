@@ -125,9 +125,3 @@ The submarine will:
 - Lava buckets are the best fuel (50.0 power, returns bucket)
 - Fuel is consumed automatically and intelligently to minimize waste
 - Plan your fuel loadout based on journey length and expected combat
-
-**Power Conservation:**
-- Use Silent mode for maximum efficiency
-- Avoid unnecessary movement
-- Plan sonar ping usage (2.0 power + 3-second cooldown)
-- Keep fuel reserves for emergencies
