@@ -1,36 +1,32 @@
-Submarines'n Torpedoes is a Minecraft mod that adds fully functional submarines for underwater exploration and combat. The mod introduces submarines with sonar detection, homing torpedoes, and a complete underwater warfare system.
+# Submarines'n Torpedoes
+
+A Minecraft mod that adds fully functional submarines for underwater exploration and combat, featuring sonar detection, homing torpedoes, and underwater warfare systems.
 
 ## Overview
 
-The mod centers around pilotable submarines that operate underwater. Submarines consume fuel to generate power, which is used for movement and special abilities. The torpedo weapon system allows engagement of hostile entities and other submarines. A sonar system provides detection capabilities for navigation and combat.
+Pilot submarines that operate underwater. Submarines consume fuel to generate power for movement and abilities. Fire torpedoes to engage hostile entities and other submarines. Use sonar to detect nearby threats and terrain.
+
+---
 
 ## Submarines
 
 ### Tactical Submarine
 
-The Tactical Submarine is a single-seat underwater vehicle designed for exploration and combat operations.
-
-**Specifications:**
-- **Dimensions**: 6.5 blocks long, 2.5 blocks wide, 2.5 blocks tall
-- **Maximum Power**: 100.0 units
-- **Base Power Consumption**: 0.01 per tick when moving
-- **Maximum Health**: 100.0
-- **Torpedo Cooldown**: 40 ticks (2 seconds)
-- **Torpedo Arming Time**: 60 ticks (3 seconds)
-- **Inventory**: Built-in storage accessible while piloting
+A single-seat underwater vehicle for exploration and combat.
 
 ### Player Protection
 
-Players riding in submarines receive several protective effects:
-- **Invulnerability**: Complete immunity to all damage except when the submarine is destroyed
-- **Air Supply**: Oxygen is constantly replenished, preventing drowning
-- **Swimming Disabled**: Swimming animations and mechanics are suppressed
+Passengers receive protective effects while riding:
+- **Invulnerability**: Immunity to all damage (except submarine destruction)
+- **Air Supply**: No oxygen draining
 
-These protections are immediately removed upon dismounting.
+Protections are removed upon dismounting.
 
 ### Submarine Damage
 
-Submarines can only be damaged by explosions. Other damage sources have no effect. When health reaches zero, the submarine explodes and is destroyed along with its inventory contents.
+Submarines only take damage from explosions. When health reaches zero, the submarine explodes and is destroyed along with its inventory.
+
+---
 
 ## Controls
 
@@ -50,42 +46,42 @@ Submarines can only be damaged by explosions. Other damage sources have no effec
 | Control | Default Key | Function |
 |---------|-------------|----------|
 | Fire Torpedo | Left Mouse | Launch torpedo (2.0 power) |
-| Sonar Toggle | Z | Enable/disable sonar usage |
-| Sonar Ping | Y | Send active sonar pulse (2.0 power, 3s cooldown) |
-| HUD Toggle | Tab | Switch between submarine and player HUD |
-| Movement Mode | V | Cycle through speed modes |
-| Targeting Mode | B | Cycle through targeting options |
+| Sonar Toggle | Z | Enable/disable sonar |
+| Sonar Ping | Y | Send sonar ping (2.0 power, 3s cooldown) |
+| HUD Toggle | Tab | Switch between submarine/player HUD |
+| Movement Mode | V | Cycle speed modes |
+| Targeting Mode | B | Cycle targeting modes |
 | Dismount | Left Alt | Exit submarine |
+
+---
 
 ## Movement Modes
 
-Submarines operate in one of three movement modes, each with distinct speed and power consumption characteristics.
+Three movement modes with different speed and power characteristics.
 
-### Mode Specifications
+| Mode | Speed | Power Multiplier |
+|------|-------|------------------|
+| Silent | 3 blocks/sec | 1.0× (0.01/tick) |
+| Cruise | 6 blocks/sec | 1.5× (0.015/tick) |
+| Flank | 9 blocks/sec | 2.5× (0.025/tick) |
 
-| Mode | Speed | Power Multiplier | Motor Volume |
-|------|-------|------------------|--------------|
-| Silent | 3 blocks/second | 1.0× (0.01/tick) | 30% |
-| Cruise | 6 blocks/second | 1.5× (0.015/tick) | 60% |
-| Flank | 9 blocks/second | 2.5× (0.025/tick) | 100% |
+Cycle modes with V key. Each mode produces different motor sounds, affecting detectability in multiplayer.
 
-Modes are cycled using the V key (default). Each mode produces different motor sound volume and pitch, affecting detectability in multiplayer.
+---
 
 ## Power System
 
 ### Power Consumption
 
-Power is consumed only when the submarine is moving. Idle submarines consume no power. The base consumption rate of 0.01 per tick is multiplied by the current movement mode's multiplier.
+Power is consumed only when moving. Idle submarines use no power. Base consumption (0.01/tick) is multiplied by movement mode.
 
-**Fixed Power Costs:**
+**Fixed Costs:**
 - **Torpedo Launch**: 2.0 power
 - **Sonar Ping**: 2.0 power
 
-If a torpedo launch fails due to missing torpedoes, the power cost is refunded.
-
 ### Fuel System
 
-Power is automatically regenerated by consuming fuel items from the submarine's inventory. Different fuels provide different amounts of power.
+Power regenerates automatically by consuming fuel from the submarine's inventory.
 
 **Fuel Values:**
 
@@ -102,177 +98,144 @@ Power is automatically regenerated by consuming fuel items from the submarine's 
 | Bamboo | 1.0 | ≤100% power |
 | Stick | 0.5 | ≤100% power |
 
-### Usage Thresholds
+**Usage Thresholds:** Prevents fuel waste by consuming high-value fuels only when power is low. Lava buckets return empty buckets. All items not considered "fuel items" are not used (including torpedoes).
 
-To prevent fuel waste, the system only consumes fuel when the power gained won't significantly exceed capacity. High-value fuels like lava buckets are reserved until power drops to 50% or below, while low-value fuels like sticks are consumed more liberally.
+**Power Requirements:** Submarines cannot move at zero power. All controls are disabled until refueled.
 
-**Special Cases:**
-- Lava buckets return an empty bucket to the inventory after consumption
-- Torpedoes in the inventory are never used as fuel
-
-### Power Requirements
-
-The submarine cannot move when power reaches zero. All movement controls are disabled until fuel is consumed and power is restored. The submarine remains stationary and unresponsive until refueled.
+---
 
 ## Torpedoes
 
 ### Lightweight Torpedo
 
-The Lightweight Torpedo is a self-propelled homing projectile designed for underwater combat.
+Self-propelled homing projectile for underwater combat.
 
 **Specifications:**
-- **Speed**: 2.75 blocks/second
+- **Speed**: 2.75 blocks/sec
 - **Maximum Range**: 128 blocks
-- **Explosion Power**: 4.0 (similar to TNT)
+- **Explosion Power**: 4.0 (TNT equivalent)
 - **Direct Hit Damage**: 50.0
-- **Arming Delay**: 10 ticks (0.5 seconds)
-- **Dimensions**: 2.0 blocks long, 0.5 blocks wide, 0.5 blocks tall
+- **Arming Delay (until it starts to track targets)**: 0.5 seconds
 
 ### Torpedo Behavior
 
-After launch, torpedoes follow a specific lifecycle:
+**Lifecycle:**
+1. **Launch**: Spawns ahead of submarine, begins moving
+2. **Arming**: Travels straight for 10 ticks
+3. **Target Acquisition**: Searches for valid targets
+4. **Homing**: Adjusts course to intercept
+5. **Detonation**: Explodes on impact, leaving water, or at max range
 
-1. **Launch**: Torpedo spawns ahead of the submarine and begins moving forward
-2. **Arming Period**: For 10 ticks, the torpedo travels straight without homing
-3. **Target Acquisition**: After arming, the torpedo searches for valid targets based on targeting mode
-4. **Homing**: Once locked, the torpedo adjusts course to intercept the target
-5. **Detonation**: Explosion occurs on impact, when leaving water, or at maximum range
-
-Torpedoes will not target the submarine that fired them. If a target becomes invalid (destroyed, out of range, wrong type), the torpedo searches for a new target.
+Torpedoes ignore the firing submarine. If a target becomes invalid, searches for new target.
 
 ### Self-Destruct Conditions
 
-Torpedoes automatically explode when:
-- Colliding with any block
-- Colliding with any entity
-- Leaving water (after a 5-tick grace period)
+Torpedoes explode when:
+- Colliding with blocks or entities
+- Leaving water (after 5-tick grace period)
 - Exceeding 128 blocks from firing position
-- Traveling more than 128 blocks total distance
+
+---
 
 ## Targeting Modes
 
-Targeting modes determine which entity types torpedoes will lock onto and track.
-
-### Available Modes
+Determines which entities torpedoes will lock onto.
 
 | Mode | Targets | Description |
 |------|---------|-------------|
-| All | Everything | Locks onto the nearest entity regardless of type |
-| Players | Players only | Exclusively targets player entities |
-| Submarines | Submarines only | Exclusively targets other submarines |
-| Entities | Mobs and entities | Targets all entities except players and submarines |
+| All | Everything | Nearest entity regardless of type |
+| Players | Players only | Player entities exclusively |
+| Submarines | Submarines only | Other submarines exclusively |
+| Entities | Mobs/entities | All entities except players and submarines |
 
-Modes are cycled using the B key (default). The targeting mode is set when the torpedo is fired and cannot be changed after launch.
+Cycle modes with B key. Mode is set at launch and cannot change.
+
+---
 
 ## Sonar System
 
-The sonar system detects nearby entities and terrain underwater. Detection is performed by sending active sonar pings that scan a 64-block radius.
+Detects nearby entities and terrain underwater within a 64-block radius.
 
 ### Activation
 
-Sonar requires two steps:
-1. **Enable sonar** with the Z key (acts as a safety switch)
-2. **Send ping** with the Y key (costs 2.0 power, 3-second cooldown)
+1. **Enable sonar**: Z key
+2. **Send ping**: Y key (costs 2.0 power, 3-second cooldown)
 
-The Z key toggle does not activate detection - it only controls whether pings can be sent. Actual detection occurs when the Y key is pressed to send a ping.
+Z key enables/disables ping capability. Y key sends actual detection ping.
 
 ### Detection Specifications
 
 **Range and Coverage:**
 - **Maximum Range**: 64 blocks
-- **Minimum Range**: 5 blocks (dead zone around submarine)
-- **Coverage**: 360 degrees horizontal, ±64 blocks vertical
-- **Entity Requirement**: Entities must be in water
-- **Terrain Requirement**: Blocks must be solid and underwater
-
-**Scan Resolution:**
-- Entities: Searches entire 128×128×128 block volume, filters by distance and water status
-- Terrain: 120 radial rays (every 3 degrees), checks every block from 5 to 64 blocks
+- **Minimum Range**: 5 blocks (dead zone)
+- **Coverage**: 360° horizontal, ±64 blocks vertical
+- **Requirements**: Entities in water, solid underwater blocks
 
 ### Contact Types
 
-The sonar classifies detections into six categories:
-
 | Type | Description |
 |------|-------------|
-| Submarine | Other submarine entities |
-| Player | Player entities in water |
-| Small Mob | Fish (cod, salmon, tropical fish) and squid |
-| Medium Entity | Other mobs and entities (excluding players and submarines) |
-| Item | Dropped item entities |
-| Terrain | Solid blocks underwater |
+| Submarine (red) | Other submarine entities |
+| Player (purple) | Players in water |
+| Small Entity (light-blue) | Fish and squid |
+| Medium Entity (yellow) | Other mobs/entities |
+| Item (white) | Dropped items |
+| Terrain (light-green) | Solid underwater blocks |
 
 ### Display Mechanics
 
-Contacts appear on a sweeping radar display with the following behavior:
-
-**Sweep System:**
-- Sweep line rotates at 1.5 degrees per tick (30 degrees per second)
-- Full rotation takes 12 seconds
-- Contacts are hidden until the sweep line passes over them
-- Reveal tolerance: ±3.5 degrees
-
 **Contact Lifecycle:**
-- **Detection**: Contact created when ping is sent
-- **Hidden**: Contact exists but invisible
-- **Revealed**: Becomes visible when sweep passes (within tolerance)
-- **Fading**: Fades out over 2 seconds after reveal
-- **Removal**: Removed after fade completes
+- **Detection**: Created when ping sent
+- **Hidden**: Invisible until sweep passes
+- **Revealed**: Visible when swept
+- **Fading**: Fades over 2 seconds
+- **Removal**: Removed after fade
 
 **Timing:**
-- Unrevealed contacts: Removed after 10 seconds if never revealed
-- Revealed contacts: Removed 2 seconds after being revealed
-- Fade duration: 2 seconds from full opacity to transparent
+- Unrevealed: Removed after 10 seconds
+- Revealed: Removed 2 seconds after reveal
+- Fade duration: 2 seconds
 
 ### Power and Cooldown
 
-Each ping costs 2.0 power. If power is below 2.0, the ping fails and displays an "insufficient power" message. A 3-second cooldown prevents rapid pinging. Attempting to ping during cooldown displays the remaining time in seconds.
+Each ping costs 2.0 power. Insufficient power displays error message. 3-second cooldown prevents spam. Cooldown attempts show remaining time.
 
 ### Ping Behavior
 
-When a ping is successfully sent:
-1. All existing contacts from previous pings are cleared
-2. Entity scan searches the 64-block radius for valid entities
-3. Terrain scan casts 120 rays in all directions
-4. Contacts are created for all valid detections
-5. Sonar ping sound effect plays
-6. 2.0 power is consumed
-7. 3-second cooldown begins
+Successful ping:
+1. Clears previous contacts
+2. Scans 64-block radius for entities
+3. Creates contacts for detections
+4. Plays sound effect
+5. Consumes 2.0 power
+6. Starts 3-second cooldown
+
+---
 
 ## Physics and Water Mechanics
 
 ### Water Requirements
 
-Submarines operate only when submerged in water. If the submarine is not in a water block:
-- All movement is disabled
+Submarines operate only when submerged. Without water:
+- Movement disabled
 - Power consumption stops
-- Controls are unresponsive
+- Controls unresponsive
 
-The submarine uses a neutral buoyancy system with no gravity. Vertical movement is controlled entirely by player input (Shift/Ctrl).
-
-### Movement Physics
-
-**Acceleration and Deceleration:**
-- Acceleration rate: 0.005 per tick
-- Deceleration rate: 0.003 per tick
-- Vertical speed multiplier: 0.4× (slower than horizontal)
-- Backward speed multiplier: 0.6× (slower than forward)
-
-**Rotation:**
-- Rotation speed: 2.0 degrees per tick
-- Pitch is locked to 0 (submarines remain level)
+Neutral buoyancy system with no gravity. Vertical movement controlled by Shift/Ctrl.
 
 ### Collision Behavior
 
-Submarines break lily pads automatically when colliding with them. The submarine's bounding box is calculated based on the maximum of width and length dimensions to ensure proper collision detection during rotation.
+Submarines automatically break lily pads. Bounding box uses max(width, length) for proper collision during rotation.
+
+---
 
 ## Manufacturing System
 
 ### Manufacturing Table
 
-The Manufacturing Table is a custom crafting station used to create submarines, torpedoes, and components. Right-clicking the block opens a custom crafting interface that displays available recipes.
+Custom crafting station for submarines, torpedoes, and components. Right-click to open crafting interface.
 
-![alt](https://cdn.modrinth.com/data/aptCgs4P/images/f53e2d8fc71afa1b7a2f1aa2e3cf3152e88db605.png)
+![Manufacturing Table](https://cdn.modrinth.com/data/aptCgs4P/images/f53e2d8fc71afa1b7a2f1aa2e3cf3152e88db605.png)
 
 ### Crafting Recipes
 
@@ -290,13 +253,10 @@ The Manufacturing Table is a custom crafting station used to create submarines, 
 **Components:**
 
 *Transducer:*
-- 9 Copper Ingot
-- 9 Amethyst Shard
-- 4 Iron Ingot
+- 9 Copper Ingot, 9 Amethyst Shard, 4 Iron Ingot
 
 *Warhead:*
-- 1 TNT
-- 2 Iron Ingot
+- 1 TNT, 2 Iron Ingot
 
 *Steel Casing:*
 - 3 Iron Ingot
@@ -306,86 +266,38 @@ The Manufacturing Table is a custom crafting station used to create submarines, 
 
 ### Recipe Categories
 
-Recipes are organized into three categories:
-- **Submarines**: Complete submarine vehicles
-- **Weapons**: Torpedoes and ammunition
-- **Components**: Parts used in other recipes
+- **Submarines**: Complete vehicles
+- **Weapons**: Torpedoes
+- **Components**: Parts for recipes
+
+---
 
 ## Repair System
 
-Submarines can be repaired using the Submarine Repair Tool. Right-clicking a damaged submarine with the repair tool restores 10 health points and damages the tool by 20 durability points.
+Use Submarine Repair Tool to repair damaged submarines. Right-click to restore 10 health and consume 20 durability.
 
-Attempting to repair a submarine at full health (100.0) has no effect and does not consume durability. A sound effect plays when successful repairs are performed.
+Full health submarines cannot be repaired (no durability consumed). Sound plays on successful repair.
 
-## Technical Information
+---
 
-### Performance Characteristics
+## Limitations
 
-**Entity Updates:**
-- Submarines tick 20 times per second (standard Minecraft rate)
-- Torpedoes perform collision checks every tick
-- Sonar contacts update every tick for sweep animation
-
-**Network Synchronization:**
-- Input packets sent when controls change or every 5 ticks
-- Power, speed, and torpedo count synchronized via data trackers
-- Movement mode and targeting mode changes trigger network packets
-
-### Save Data
-
-Submarines persist the following data when saved:
-- Health and power levels
-- Movement speeds (forward and vertical)
-- Torpedo cooldown state
-- Movement and targeting modes
-- Inventory contents
-
-Torpedoes persist:
-- Starting position for range calculation
-- Distance traveled
-- Owner submarine ID
-- Targeting mode
-
-## Limitations and Restrictions
-
-**Submarine Limitations:**
-- Maximum one passenger per submarine
-- Cannot operate above water surface
+**Submarines:**
+- One passenger maximum
+- Cannot operate above water
 - Only damaged by explosions
-- Cannot fire torpedoes without power or when on cooldown
-- Sonar only detects underwater entities and terrain
+- Cannot fire without power/during cooldown
+- Sonar detects underwater only
 
-**Torpedo Limitations:**
-- Self-destructs when leaving water
-- Maximum 128 block range from launch position
-- Cannot target entities within 5 blocks
-- Cannot target entities beyond 64 blocks from current position
-- Arming delay prevents immediate homing after launch
+**Torpedoes:**
+- Self-destructs leaving water
+- 128 block max range
+- 10-tick arming delay
 
-**Sonar Limitations:**
-- Active pings only (no passive detection)
-- 5-block minimum range (dead zone)
-- Only detects entities in water
-- Only detects solid blocks that are underwater
-- Contacts fade after 2 seconds
-- Power cost and cooldown limit rapid usage
-
-## Multiplayer Considerations
-
-**Stealth Mechanics:**
-- Movement modes produce different motor sound volumes
-- Silent mode: 30% volume, harder to detect
-- Flank mode: 100% volume, easily detected
-- Sonar pings produce audible sound effects
-
-**Combat Implications:**
-- Torpedoes can target other players (when using "All" or "Players" targeting mode)
-- Torpedo explosions damage entities and submarines in blast radius
-- Submarines provide invulnerability to occupants
-- Destroyed submarines create explosions that affect nearby entities
-
-**Resource Management:**
-- Fuel and torpedoes must be loaded into submarine inventory
-- Submarine inventories are lost when the submarine is destroyed
-- Manufacturing Table can be used by multiple players
-- Repair tools can be used on any damaged submarine
+**Sonar:**
+- Active pings only
+- 5-block dead zone
+- Water-only entity detection
+- Water-only terrain detection
+- 2-second contact fade
+- Power cost and cooldown
